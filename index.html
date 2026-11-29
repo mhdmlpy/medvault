@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10243a"><meta name="description" content="MedVault - Round Notes">
+<link rel="manifest" href="manifest.webmanifest">
+<title>MedVault | Round Notes</title>
+<style>
+:root{--bg:#f3f6fa;--card:#fff;--ink:#17283b;--muted:#718096;--line:#e4eaf1;--navy:#10243a;--blue:#2563eb;--pale:#eaf1ff;--green:#16845b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,"Segoe UI",sans-serif}
+header{background:linear-gradient(125deg,#10243a,#1e4264);color:white;padding:20px 18px 24px;border-radius:0 0 24px 24px}
+.top{max-width:850px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-size:23px;font-weight:800;letter-spacing:.2px}.brand small{display:block;font-size:11px;font-weight:400;opacity:.75;margin-top:4px}
+.pill{font-size:11px;border:1px solid #ffffff55;border-radius:20px;padding:6px 10px;color:#e6efff}
+main{max-width:850px;margin:18px auto;padding:0 14px 40px}.tabs{display:flex;gap:8px;margin:0 0 14px}.tab{border:0;background:#e5ebf3;color:#40536a;padding:11px 16px;border-radius:12px;font:inherit;font-size:13px;cursor:pointer}.tab.active{background:var(--navy);color:white}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px;box-shadow:0 4px 18px #10243a08}
+h2{font-size:16px;margin:0 0 14px}.sub{font-size:12px;color:var(--muted);margin-top:-8px;margin-bottom:14px}
+label{font-size:12px;font-weight:700;display:block;margin:12px 0 6px;color:#40536a}
+input,textarea,select{width:100%;border:1px solid #dce4ed;border-radius:11px;padding:12px;background:#fbfcfe;color:var(--ink);font:inherit;font-size:13px;outline:none}
+textarea{min-height:116px;resize:vertical;line-height:1.8}input:focus,textarea:focus,select:focus{border-color:#7da5f8;box-shadow:0 0 0 3px #2563eb12}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.btn{border:0;border-radius:12px;padding:12px 16px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}.primary{background:var(--blue);color:white}.secondary{background:var(--pale);color:#1d4ed8}.danger{background:#fff0f0;color:#b42318}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.hint{font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px}
+#fileName{font-size:11px;color:var(--green);margin-top:6px}.searchrow{display:flex;gap:8px}.searchrow input{flex:1}
+.note{border:1px solid var(--line);border-radius:14px;padding:13px;margin-top:10px;background:white}.notehead{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}.note h3{font-size:14px;margin:0 0 6px}.meta{font-size:11px;color:var(--muted);line-height:1.8}.excerpt{font-size:12px;line-height:1.8;margin:9px 0;white-space:pre-wrap;overflow-wrap:anywhere}.tag{display:inline-block;background:#eef3fa;color:#52657b;padding:4px 8px;border-radius:20px;font-size:10px;margin:3px 3px 0 0}
+.smallbtn{border:0;background:#edf2f7;border-radius:9px;padding:7px 9px;font:inherit;font-size:11px;cursor:pointer;color:#334155}
+.empty{text-align:center;color:var(--muted);padding:28px 8px;font-size:13px}.stats{display:flex;gap:8px;margin-bottom:12px}.stat{flex:1;background:#f4f7fb;border-radius:12px;padding:10px}.stat b{font-size:19px;display:block}.stat span{font-size:10px;color:var(--muted)}
+footer{text-align:center;color:#98a4b3;font-size:10px;padding:15px}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.brand{font-size:21px}.tabs{display:grid;grid-template-columns:1fr 1fr}.panel{padding:13px}}
+</style></head>
+<body>
+<header><div class="top"><div class="brand">MedVault <small>ROUND NOTES · Personal Medical Library</small></div><span class="pill">نسخه آزمایشی ۰.۱</span></div></header>
+<main>
+<div class="tabs"><button class="tab active" data-tab="capture">＋ ثبت سریع</button><button class="tab" data-tab="library">کتابخانه یادداشت‌ها</button></div>
+<section id="capture" class="panel">
+<h2 id="formTitle">ثبت سریع نکته</h2><div class="sub">اول نکته را ثبت کن؛ دسته‌بندی را می‌توانی همین‌جا یا بعداً اصلاح کنی.</div>
+<form id="noteForm">
+<input type="hidden" id="editId">
+<label for="title">عنوان کوتاه (اختیاری)</label><input id="title" placeholder="مثلاً Approach to hyperkalemia">
+<label for="body">متن نکته</label><textarea id="body" placeholder="نکته‌ای که در راند یاد گرفتی را اینجا بنویس یا Paste کن..." required></textarea>
+<div class="grid"><div><label for="specialty">تخصص</label><select id="specialty"></select></div><div><label for="subcategory">زیرشاخه</label><select id="subcategory"></select></div></div>
+<div class="grid"><div><label for="source">منبع</label><input id="source" placeholder="مثلاً استاد، راند، هاریسون..."></div><div><label for="tags">تگ‌ها</label><input id="tags" placeholder="AKI, potassium, ..."></div></div>
+<label for="attachment">پیوست عکس یا PDF</label><input id="attachment" type="file" accept="image/*,.pdf,application/pdf"><div id="fileName">می‌توانی یک عکس یا PDF به این یادداشت پیوست کنی.</div>
+<div class="actions"><button class="btn primary" type="submit">ذخیره یادداشت</button><button class="btn secondary" type="button" id="clearBtn">پاک کردن فرم</button></div>
+<div class="hint">یادداشت‌ها و پیوست‌ها در همین مرورگر و روی همین دستگاه ذخیره می‌شوند. فعلاً همگام‌سازی ابری و دسته‌بندی هوشمند فعال نیست.</div>
+</form></section>
+<section id="library" class="panel" hidden><h2>کتابخانه من</h2><div class="stats"><div class="stat"><b id="totalCount">۰</b><span>یادداشت</span></div><div class="stat"><b id="fileCount">۰</b><span>دارای پیوست</span></div></div>
+<div class="searchrow"><input id="search" placeholder="جست‌وجو در عنوان، متن، تگ و منبع..."><button class="btn secondary" id="exportBtn">خروجی</button></div>
+<div class="grid"><div><label for="filterSpecialty">فیلتر تخصص</label><select id="filterSpecialty"></select></div><div><label for="filterSub">فیلتر زیرشاخه</label><select id="filterSub"></select></div></div>
+<div id="notesList"></div></section>
+<footer>MedVault · اطلاعات پزشکی را بدون مشخصات هویتی بیماران ثبت کن.</footer>
+</main>
+<script>
+const CATEGORIES = {"Cardiology | قلب و عروق": ["Acute Coronary Syndromes & Ischemic Heart Disease", "Heart Failure & Cardiomyopathies", "Cardiac Arrhythmias & Conduction Disorders", "Electrocardiography", "Valvular Heart Diseases", "Pericardial Diseases", "Hypertension & Hypertensive Emergencies", "Aortic & Vascular Diseases", "Pulmonary Hypertension & Right Heart Diseases", "Thromboembolic Cardiovascular Diseases", "Infectious Cardiac Diseases", "Cardiac Devices & Electrophysiology", "Antithrombotic & Anticoagulation Therapy"], "Pulmonology | ریه": ["Respiratory Failure & Critical Respiratory Care", "Asthma & Copd", "Respiratory Infections", "Pleural Diseases", "Pulmonary Vascular Diseases", "Interstitial Lung Diseases (ILD)", "ARDS & Acute Lung Injury", "Mechanical Ventilation & Respiratory Support", "Lung Malignancies", "Pulmonary Diagnostic Methods", "Hemoptysis & cough", "Occupational & Environmental Lung Diseases"], "Nephrology | نفرولوژی": ["Acute Kidney Injury (AKI)", "Chronic Kidney Disease (CKD)", "Glomerular Diseases", "Non Glomerular Diseases", "Electrolyte Disorders", "Acid-Base Disorders", "Fluid, Volume & Hemodynamic Disorders", "Hypertension & Renal Vascular Diseases", "Urinalysis & Urine-Based Diagnostics", "Nephrolithiasis & Obstructive Uropathy", "Dialysis & Renal Replacement Therapy", "Drug-Induced & Toxic Kidney Injury", "Renal Emergencies"], "Endocrinology | غدد": ["Diabetes Mellitus & Metabolic Disorders", "Thyroid Disorders", "Adrenal Disorders", "Pituitary & Hypothalamic Disorders", "Calcium, Phosphate & Bone Metabolism", "Sodium & Water Balance Disorders", "Metabolic Syndrome & Obesity", "Lipid Disorders", "Endocrine Neoplasm", "Hypoglycemia"], "Gastroenterology & Hepatology | گوارش و کبد": ["Esophageal Diseases", "Gastric & Duodenal Diseases", "Gastrointestinal Bleeding", "Ibs AND Celiac", "Inflammatory Bowel Diseases (IBD)", "Acute & Chronic Pancreatic Diseases", "Biliary Tract & Gallbladder Diseases", "Hepatocellular Diseases", "Chronic Liver Disease & Cirrhosis", "Liver Failure & Hepatic Complications", "Infectious Gastroenterology"], "Rheumatology | روماتولوژی": ["RA", "SLE/APS", "OA", "Sclerodermia", "Vasculitis", "Spondyloarthropathies", "Crystal-Induced Arthropathies", "Inflammatory Myopathies", "Periarthritis"], "Infectious Diseases | بیماری‌های عفونی": ["Sepsis & Septic Shock", "Fever of Unknown Origin (FUO)", "Community-Acquired Infections", "Hospital-Acquired & Nosocomial Infections", "Bloodstream Infections & Bacteremia", "Infective Endocarditis", "Respiratory Tract Infections", "Urinary Tract Infections (UTI)", "Gastrointestinal & Intra-abdominal Infections", "Central Nervous System Infections", "Skin & Soft Tissue Infections", "Bone & Joint Infections", "Infections in Immunocompromised Patients", "Opportunistic Infections", "HIV & AIDS", "Tuberculosis (TB)", "Viral Infections", "Fungal Infections", "Parasitic & Protozoal Infections", "Hepatitis & Other Systemic Viral Diseases", "Catheter-Related Infections", "Device-Associated Infections", "Antibiotic Stewardship", "Antimicrobial Therapy & Resistance", "Empiric Antibiotic Selection", "Antimicrobial Dosing & Renal Adjustment", "Infection Control & Isolation Precautions", "Vaccination & Infection Prevention", "Travel & Tropical Medicine"]};
+const $ = id => document.getElementById(id);
+const dbName='MedVaultRoundNotesDB', storeName='attachments';
+let db;
+const request=indexedDB.open(dbName,1);
+request.onupgradeneeded=e=>e.target.result.createObjectStore(storeName);
+request.onsuccess=e=>{db=e.target.result;renderNotes()};
+request.onerror=()=>alert('ذخیره‌سازی پیوست در این مرورگر در دسترس نیست.');
+const putFile=(id,file)=>new Promise((resolve,reject)=>{const tx=db.transaction(storeName,'readwrite');tx.objectStore(storeName).put(file,id);tx.oncomplete=resolve;tx.onerror=reject});
+const getFile=id=>new Promise(resolve=>{if(!db)return resolve(null);const tx=db.transaction(storeName);const r=tx.objectStore(storeName).get(id);r.onsuccess=()=>resolve(r.result||null);r.onerror=()=>resolve(null)});
+const deleteFile=id=>{if(!db)return;db.transaction(storeName,'readwrite').objectStore(storeName).delete(id)};
+const readNotes=()=>JSON.parse(localStorage.getItem('medvault_notes')||'[]');
+const writeNotes=notes=>localStorage.setItem('medvault_notes',JSON.stringify(notes));
+const faNum=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+function fillSelect(el,items,placeholder){el.innerHTML='';const o=document.createElement('option');o.value='';o.textContent=placeholder;el.append(o);items.forEach(x=>{const op=document.createElement('option');op.value=x;op.textContent=x;el.append(op)})}
+const specialties=Object.keys(CATEGORIES);
+fillSelect($('specialty'),specialties,'انتخاب تخصص');
+fillSelect($('filterSpecialty'),specialties,'همه تخصص‌ها');
+function updateSub(selectId,specialty,placeholder){fillSelect($(selectId),specialty?CATEGORIES[specialty]:specialties.flatMap(s=>CATEGORIES[s]),placeholder)}
+updateSub('subcategory','', 'انتخاب زیرشاخه');updateSub('filterSub','','همه زیرشاخه‌ها');
+$('specialty').addEventListener('change',()=>updateSub('subcategory',$('specialty').value,'انتخاب زیرشاخه'));
+$('filterSpecialty').addEventListener('change',()=>{const s=$('filterSpecialty').value;updateSub('filterSub',s,'همه زیرشاخه‌ها');renderNotes()});
+$('filterSub').addEventListener('change',renderNotes);
+function switchTab(tab){document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));$('capture').hidden=tab!=='capture';$('library').hidden=tab!=='library';if(tab==='library')renderNotes()}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
+$('attachment').onchange=()=>{$('fileName').textContent=$('attachment').files[0]?.name||'می‌توانی یک عکس یا PDF به این یادداشت پیوست کنی.'};
+function resetForm(){ $('noteForm').reset();$('editId').value='';$('formTitle').textContent='ثبت سریع نکته';$('fileName').textContent='می‌توانی یک عکس یا PDF به این یادداشت پیوست کنی.';updateSub('subcategory','','انتخاب زیرشاخه');}
+$('clearBtn').onclick=resetForm;
+$('noteForm').onsubmit=async e=>{e.preventDefault();if(!db){alert('پایگاه داده هنوز آماده نشده؛ چند لحظه دیگر تلاش کن.');return}
+const notes=readNotes(),id=$('editId').value||('n'+Date.now());
+const old=notes.find(n=>n.id===id);
+const file=$('attachment').files[0];
+if(file)await putFile(id,file);
+const note={id,title:$('title').value.trim(),body:$('body').value.trim(),specialty:$('specialty').value,subcategory:$('subcategory').value,source:$('source').value.trim(),tags:$('tags').value.split(',').map(x=>x.trim()).filter(Boolean),date:old?.date||new Date().toISOString(),updated:new Date().toISOString(),hasFile:!!file||!!old?.hasFile,fileName:file?.name||old?.fileName||''};
+const idx=notes.findIndex(n=>n.id===id);if(idx>=0)notes[idx]=note;else notes.unshift(note);writeNotes(notes);resetForm();switchTab('library');};
+$('search').oninput=renderNotes;
+function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function renderNotes(){if(!$('notesList'))return;const all=readNotes(),q=$('search').value.toLowerCase(),sp=$('filterSpecialty').value,sub=$('filterSub').value;
+$('totalCount').textContent=faNum(all.length);$('fileCount').textContent=faNum(all.filter(n=>n.hasFile).length);
+const filtered=all.filter(n=>(!sp||n.specialty===sp)&&(!sub||n.subcategory===sub)&&(!q||[n.title,n.body,n.source,n.specialty,n.subcategory,...n.tags].join(' ').toLowerCase().includes(q)));
+$('notesList').innerHTML=filtered.length?'':'<div class="empty">هنوز یادداشتی ثبت نشده یا نتیجه‌ای پیدا نشد.</div>';
+filtered.forEach(n=>{const d=document.createElement('article');d.className='note';const date=new Date(n.date).toLocaleString('fa-IR',{dateStyle:'medium',timeStyle:'short'});d.innerHTML=`<div class="notehead"><div><h3>${esc(n.title||'یادداشت بدون عنوان')}</h3><div class="meta">${esc(n.specialty||'بدون تخصص')} ${n.subcategory?' / '+esc(n.subcategory):''}<br>${date}${n.source?' · منبع: '+esc(n.source):''}</div></div><span class="tag">${n.hasFile?'پیوست دارد':'متنی'}</span></div><div class="excerpt">${esc(n.body)}</div><div>${n.tags.map(t=>`<span class="tag">#${esc(t)}</span>`).join('')}</div><div class="actions"><button class="smallbtn" data-action="edit" data-id="${n.id}">ویرایش</button>${n.hasFile?`<button class="smallbtn" data-action="file" data-id="${n.id}">بازکردن پیوست</button>`:''}<button class="smallbtn" data-action="delete" data-id="${n.id}">حذف</button></div>`;$('notesList').append(d)});
+}
+$('notesList').onclick=async e=>{const b=e.target.closest('button[data-action]');if(!b)return;const n=readNotes().find(x=>x.id===b.dataset.id);if(!n)return;
+if(b.dataset.action==='edit'){ $('editId').value=n.id;$('title').value=n.title;$('body').value=n.body;$('specialty').value=n.specialty;updateSub('subcategory',n.specialty,'انتخاب زیرشاخه');$('subcategory').value=n.subcategory;$('source').value=n.source;$('tags').value=n.tags.join(', ');$('formTitle').textContent='ویرایش یادداشت';$('fileName').textContent=n.fileName||'پیوست قبلی حفظ می‌شود مگر اینکه فایل جدید انتخاب کنی.';switchTab('capture');window.scrollTo({top:0,behavior:'smooth'})}
+if(b.dataset.action==='delete'&&confirm('این یادداشت حذف شود؟')){writeNotes(readNotes().filter(x=>x.id!==n.id));deleteFile(n.id);renderNotes()}
+if(b.dataset.action==='file'){const f=await getFile(n.id);if(f){const url=URL.createObjectURL(f);const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';a.click();setTimeout(()=>URL.revokeObjectURL(url),60000)}else alert('فایل پیوست پیدا نشد.')}
+};
+$('exportBtn').onclick=async()=>{const notes=readNotes(),out=[];for(const n of notes){const f=n.hasFile?await getFile(n.id):null;let data=null;if(f)data=await new Promise(res=>{const r=new FileReader();r.onload=()=>res(r.result);r.readAsDataURL(f)});out.push({...n,attachmentData:data})}
+const blob=new Blob([JSON.stringify({app:'MedVault',version:'0.1',exportedAt:new Date().toISOString(),notes:out},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='MedVault-backup.json';a.click();URL.revokeObjectURL(url)};
+if('serviceWorker'in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script></body></html>
