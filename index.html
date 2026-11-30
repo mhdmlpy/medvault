@@ -47,9 +47,9 @@ function options(el,arr,placeholder){el.innerHTML="";let op=document.createEleme
 options($("specialty"),Object.keys(taxonomy),"انتخاب تخصص");
 function updateSub(){options($("sub"),taxonomy[$("specialty").value]||[],"انتخاب زیرشاخه")}
 $("specialty").onchange=updateSub;
-function setConnected(k){client=window.supabase.createClient(URL,k);localStorage.setItem("medvault_pubkey",k);$("setup").hidden=true;$("auth").hidden=false;client.auth.onAuthStateChange((_e,s)=>{user=s?.user||null;renderAuth();if(user)load()});}
-const saved=localStorage.getItem("medvault_pubkey");if(saved){$("key").value=saved;setConnected(saved)}
-$("connect").onclick=()=>{let k=$("key").value.trim();if(!k){alert("Publishable key را وارد کن");return}setConnected(k);$("connection").textContent="اتصال تنظیم شد"};
+function setConnected(k){if(!window.supabase||typeof window.supabase.createClient!=="function"){throw new Error("کتابخانه Supabase بارگذاری نشده است. اتصال اینترنت یا دسترسی به cdn.jsdelivr.net را بررسی کنید و صفحه را دوباره بارگذاری کنید.")}client=window.supabase.createClient(URL,k);localStorage.setItem("medvault_pubkey",k);$("setup").hidden=true;$("auth").hidden=false;$("connection").textContent="اتصال تنظیم شد";client.auth.onAuthStateChange((_e,s)=>{user=s?.user||null;renderAuth();if(user)load()});}
+const saved=localStorage.getItem("medvault_pubkey");if(saved){$("key").value=saved;try{setConnected(saved)}catch(e){$("connection").textContent="نیاز به بررسی اتصال";console.error(e)}}
+$("connect").addEventListener("click",()=>{let k=$("key").value.trim();if(!k){alert("Publishable key را وارد کن");return}try{setConnected(k)}catch(e){alert("اتصال انجام نشد: "+e.message);console.error(e)}});
 async function auth(action){let em=$("email").value.trim(),pw=$("password").value;if(!em||pw.length<6){alert("ایمیل و رمز حداقل ۶ کاراکتری وارد کنید.");return}
 let r=action==="signup"?await client.auth.signUp({email:em,password:pw}):await client.auth.signInWithPassword({email:em,password:pw});
 if(r.error){alert(r.error.message);return}if(action==="signup"&&!r.data.session)alert("ثبت‌نام انجام شد. ایمیل تأیید را بررسی کنید.");}
