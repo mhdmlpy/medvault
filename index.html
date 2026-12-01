@@ -78,44 +78,59 @@ $("specialty").onchange=updateSub;
 
 // Offline rule-based medical classifier. Text is analyzed locally and never sent to an AI service.
 const medicalRules = [
- {sp:"Cardiology | قلب و عروق",sub:2,keys:["atrial fibrillation"," af "," afib","فیبریلاسیون دهلیزی","آریتمی","arrhythmia","tachycardia","bradycardia","svt","vtach","ventricular tachycardia","ecg","ekg","نوار قلب","بلوک قلبی","heart block"],tags:["Cardiology","Arrhythmia","ECG"]},
- {sp:"Cardiology | قلب و عروق",sub:0,keys:["acs","stemi","nstemi","mi ","myocardial infarction","acute coronary","آنژین","سکته قلبی","انفارکتوس","troponin"],tags:["Cardiology","ACS","Ischemic heart disease"]},
- {sp:"Cardiology | قلب و عروق",sub:1,keys:["heart failure","hfr ef","hfref","hfpef","ejection fraction","کسر جهشی","نارسایی قلب","cardiomyopathy","cardiogenic shock"],tags:["Cardiology","Heart failure"]},
- {sp:"Cardiology | قلب و عروق",sub:6,keys:["hypertension","htn","فشار خون","hypertensive emergency","hypertensive urgency"],tags:["Cardiology","Hypertension"]},
- {sp:"Cardiology | قلب و عروق",sub:12,keys:["anticoagulation","anticoagulant","warfarin","apixaban","rivaroxaban","dabigatran","heparin","آنتی‌کوآگول","ضدانعقاد","chads","cha2ds2","has-bled"],tags:["Cardiology","Anticoagulation","Thrombosis"]},
- {sp:"Pulmonology | ریه",sub:1,keys:["asthma","copd","آسم","بیماری انسدادی","wheezing","برونکواسپاسم"],tags:["Pulmonology","Asthma","COPD"]},
- {sp:"Pulmonology | ریه",sub:0,keys:["respiratory failure","نارسایی تنفسی","hypoxemia","hypercapnia","ards","نارسایی حاد تنفسی"],tags:["Pulmonology","Respiratory failure"]},
- {sp:"Pulmonology | ریه",sub:7,keys:["ventilator","mechanical ventilation","bipap","cpap","niv","intubation","ونتیلاتور","تهویه مکانیکی","لوله‌گذاری"],tags:["Pulmonology","Mechanical ventilation"]},
- {sp:"Nephrology | نفرولوژی",sub:0,keys:["aki","acute kidney injury","acute renal failure","آسیب حاد کلیه","نارسایی حاد کلیه","کراتینین بالا"],tags:["Nephrology","AKI"]},
+ {sp:"Cardiology | قلب و عروق",sub:2,keys:["atrial fibrillation","afib","af","فیبریلاسیون دهلیزی","فیبریلاسیون دهلیز","فیبریلاسیون دهلیزی","آریتمی","اختلال ریتم","نامنظمی ضربان","تاکی کاردی","تاکی‌کاردی","برادی کاردی","برادی‌کاردی","svt","vtach","ventricular tachycardia","ecg","ekg","نوار قلب","بلوک قلبی","heart block","اکستراسیستول","pac","pvc"],tags:["Cardiology","Arrhythmia","ECG"]},
+ {sp:"Cardiology | قلب و عروق",sub:0,keys:["acs","stemi","nstemi","myocardial infarction","acute coronary","آنژین","سکته قلبی","انفارکتوس","ایسکمی قلب","درد قفسه سینه","تروپونین","troponin"],tags:["Cardiology","ACS","Ischemic heart disease"]},
+ {sp:"Cardiology | قلب و عروق",sub:1,keys:["heart failure","hfref","hfpef","ejection fraction","کسر جهشی","نارسایی قلب","نارسایی قلبی","کاردیومیوپاتی","cardiomyopathy","ادم ریه قلبی","شوک کاردیوژنیک"],tags:["Cardiology","Heart failure"]},
+ {sp:"Cardiology | قلب و عروق",sub:6,keys:["hypertension","htn","فشار خون","پرفشاری خون","هایپرتنشن","اورژانس فشار خون"],tags:["Cardiology","Hypertension"]},
+ {sp:"Cardiology | قلب و عروق",sub:12,keys:["anticoagulation","anticoagulant","warfarin","apixaban","rivaroxaban","dabigatran","heparin","آنتی کوآگول","آنتی‌کوآگول","ضدانعقاد","ضد انعقاد","رقیق کننده خون","رقیق‌کننده خون","chads","cha2ds2","has-bled","انتی کوآگول"],tags:["Cardiology","Anticoagulation","Thrombosis"]},
+ {sp:"Pulmonology | ریه",sub:1,keys:["asthma","copd","آسم","بیماری انسدادی مزمن","برونکواسپاسم","خس خس","ویزینگ","wheezing"],tags:["Pulmonology","Asthma","COPD"]},
+ {sp:"Pulmonology | ریه",sub:0,keys:["respiratory failure","نارسایی تنفسی","هیپوکسمی","هایپرکاپنی","hypoxemia","hypercapnia","ards","سندرم دیسترس تنفسی"],tags:["Pulmonology","Respiratory failure"]},
+ {sp:"Pulmonology | ریه",sub:7,keys:["ventilator","mechanical ventilation","bipap","cpap","niv","intubation","ونتیلاتور","تهویه مکانیکی","لوله گذاری","لوله‌گذاری","انتوباسیون"],tags:["Pulmonology","Mechanical ventilation"]},
+ {sp:"Nephrology | نفرولوژی",sub:0,keys:["aki","acute kidney injury","acute renal failure","آسیب حاد کلیه","نارسایی حاد کلیه","کراتینین بالا","افزایش کراتینین","الیگوری","کاهش ادرار"],tags:["Nephrology","AKI"]},
  {sp:"Nephrology | نفرولوژی",sub:1,keys:["ckd","chronic kidney disease","بیماری مزمن کلیه","نارسایی مزمن کلیه"],tags:["Nephrology","CKD"]},
- {sp:"Nephrology | نفرولوژی",sub:4,keys:["hypokalemia","hyperkalemia","hyponatremia","hypernatremia","هیپوکالمی","هایپرکالمی","هیپوناترمی","اختلال الکترولیت","potassium","sodium","magnesium","کلسیم"],tags:["Nephrology","Electrolytes"]},
- {sp:"Nephrology | نفرولوژی",sub:5,keys:["metabolic acidosis","metabolic alkalosis","respiratory acidosis","respiratory alkalosis","اسیدوز","آلکالوز","اختلال اسید و باز"],tags:["Nephrology","Acid-base"]},
- {sp:"Endocrinology | غدد",sub:0,keys:["diabetes","diabetic ketoacidosis","dka","hhs","دیابت","کتواسیدوز","قند خون"],tags:["Endocrinology","Diabetes"]},
- {sp:"Endocrinology | غدد",sub:1,keys:["thyroid","تیروئید","hypothyroid","hyperthyroid","tsh","thyrotoxicosis"],tags:["Endocrinology","Thyroid"]},
- {sp:"Endocrinology | غدد",sub:7,keys:["dyslipidemia","hyperlipidemia","ldl","تری‌گلیسرید","چربی خون"],tags:["Endocrinology","Lipids"]},
- {sp:"Gastroenterology & Hepatology | گوارش و کبد",sub:2,keys:["gi bleeding","upper gi bleed","lower gi bleed","ملنا","هماتمز","خونریزی گوارشی"],tags:["Gastroenterology","GI bleeding"]},
- {sp:"Gastroenterology & Hepatology | گوارش و کبد",sub:8,keys:["cirrhosis","سیروز","portal hypertension","پرفشاری پورت","ascites","آسیت"],tags:["Hepatology","Cirrhosis"]},
- {sp:"Gastroenterology & Hepatology | گوارش و کبد",sub:9,keys:["hepatic encephalopathy","انسفالوپاتی کبدی","liver failure","نارسایی کبد"],tags:["Hepatology","Hepatic complications"]},
- {sp:"Rheumatology | روماتولوژی",sub:0,keys:["rheumatoid arthritis","ra ","آرتریت روماتوئید","rf","anti-ccp"],tags:["Rheumatology","RA"]},
- {sp:"Rheumatology | روماتولوژی",sub:1,keys:["sle","lupus","لوپوس","آنتی فسفولیپید","antiphospholipid"],tags:["Rheumatology","SLE"]},
- {sp:"Hematology | هماتولوژی",sub:0,keys:["anemia","anaemia","کم‌خونی","هموگلوبین پایین","iron deficiency","فقر آهن","hemolysis"],tags:["Hematology","Anemia"]},
- {sp:"Hematology | هماتولوژی",sub:1,keys:["leukemia","lymphoma","multiple myeloma","لوسمی","لنفوم","میلوم"],tags:["Hematology","Hematologic malignancy"]},
- {sp:"Hematology | هماتولوژی",sub:2,keys:["coagulopathy","coagulation","pt/inr","inr","aptt","ptt","هموستاز","اختلال انعقادی","ترومبوز"],tags:["Hematology","Coagulation"]},
- {sp:"Hematology | هماتولوژی",sub:3,keys:["thrombocytopenia","platelet","پلاکت","ترومبوسیتوپنی"],tags:["Hematology","Platelets"]},
- {sp:"Infectious Diseases | بیماری‌های عفونی",sub:0,keys:["sepsis","septic shock","سپسیس","شوک سپتیک"],tags:["Infectious diseases","Sepsis"]},
- {sp:"Infectious Diseases | بیماری‌های عفونی",sub:15,keys:["tuberculosis","tb ","سل","توبرکلوز"],tags:["Infectious diseases","Tuberculosis"]},
- {sp:"Infectious Diseases | بیماری‌های عفونی",sub:23,keys:["antibiotic","antimicrobial","آنتی‌بیوتیک","مقاومت آنتی‌بیوتیکی","antibiotic resistance"],tags:["Infectious diseases","Antimicrobial therapy"]}
+ {sp:"Nephrology | نفرولوژی",sub:4,keys:["hypokalemia","hyperkalemia","hyponatremia","hypernatremia","هیپوکالمی","هایپوکالمی","هایپرکالمی","هیپرکالمی","هیپوناترمی","هایپوناترمی","هیپرناترمی","هایپرناترمی","اختلال الکترولیت","اختلالات الکترولیتی","پتاسیم","سدیم","منیزیم","کلسیم","فسفر","phosphate","potassium","sodium","magnesium"],tags:["Nephrology","Electrolytes"]},
+ {sp:"Nephrology | نفرولوژی",sub:5,keys:["metabolic acidosis","metabolic alkalosis","respiratory acidosis","respiratory alkalosis","اسیدوز","آلکالوز","اختلال اسید و باز","اسید باز","گاز خون","abg"],tags:["Nephrology","Acid-base"]},
+ {sp:"Nephrology | نفرولوژی",sub:6,keys:["volume overload","fluid overload","اضافه بار حجمی","اضافه بار مایع","ادم","احتباس مایع"],tags:["Nephrology","Fluid balance"]},
+ {sp:"Endocrinology | غدد",sub:0,keys:["diabetes","diabetic ketoacidosis","dka","hhs","دیابت","قند خون","کتواسیدوز","کتواسیدوز دیابتی","هیپوگلیسمی","هایپوگلیسمی","هیپرگلیسمی"],tags:["Endocrinology","Diabetes"]},
+ {sp:"Endocrinology | غدد",sub:1,keys:["thyroid","تیروئید","کم کاری تیروئید","کم‌کاری تیروئید","پرکاری تیروئید","هیپوتیروئیدی","هایپوتیروئیدی","هایپرتیروئیدی","tsh","thyrotoxicosis"],tags:["Endocrinology","Thyroid"]},
+ {sp:"Endocrinology | غدد",sub:7,keys:["dyslipidemia","hyperlipidemia","ldl","تری گلیسرید","تری‌گلیسرید","چربی خون","کلسترول"],tags:["Endocrinology","Lipids"]},
+ {sp:"Gastroenterology & Hepatology | گوارش و کبد",sub:2,keys:["gi bleeding","upper gi bleed","lower gi bleed","ملنا","مدفوع سیاه","هماتمز","استفراغ خونی","خونریزی گوارشی"],tags:["Gastroenterology","GI bleeding"]},
+ {sp:"Gastroenterology & Hepatology | گوارش و کبد",sub:8,keys:["cirrhosis","سیروز","پرفشاری پورت","پرفشاری ورید پورت","portal hypertension","آسیت","ascites","واریس مری"],tags:["Hepatology","Cirrhosis"]},
+ {sp:"Gastroenterology & Hepatology | گوارش و کبد",sub:9,keys:["hepatic encephalopathy","انسفالوپاتی کبدی","نارسایی کبد","liver failure","هپاتورنال"],tags:["Hepatology","Hepatic complications"]},
+ {sp:"Rheumatology | روماتولوژی",sub:0,keys:["rheumatoid arthritis","آرتریت روماتوئید","روماتیسم مفصلی","anti ccp","rf"],tags:["Rheumatology","RA"]},
+ {sp:"Rheumatology | روماتولوژی",sub:1,keys:["sle","lupus","لوپوس","لوپوس سیستمیک","آنتی فسفولیپید","سندرم آنتی فسفولیپید","antiphospholipid"],tags:["Rheumatology","SLE"]},
+ {sp:"Hematology | هماتولوژی",sub:0,keys:["anemia","anaemia","کم خونی","کم‌خونی","آنمی","هموگلوبین پایین","فقر آهن","کمبود آهن","iron deficiency","همولیز","hemolysis"],tags:["Hematology","Anemia"]},
+ {sp:"Hematology | هماتولوژی",sub:1,keys:["leukemia","lymphoma","multiple myeloma","لوسمی","لوسمی","لنفوم","میلوم متعدد","مولتیپل میلوما"],tags:["Hematology","Hematologic malignancy"]},
+ {sp:"Hematology | هماتولوژی",sub:2,keys:["coagulopathy","coagulation","pt/inr","inr","aptt","ptt","هموستاز","اختلال انعقادی","اختلالات انعقادی","انعقاد","ترومبوز","خونریزی"],tags:["Hematology","Coagulation"]},
+ {sp:"Hematology | هماتولوژی",sub:3,keys:["thrombocytopenia","platelet","پلاکت","ترومبوسیتوپنی","کاهش پلاکت"],tags:["Hematology","Platelets"]},
+ {sp:"Infectious Diseases | بیماری‌های عفونی",sub:0,keys:["sepsis","septic shock","سپسیس","شوک سپتیک","عفونت خون","باکتریمی"],tags:["Infectious diseases","Sepsis"]},
+ {sp:"Infectious Diseases | بیماری‌های عفونی",sub:15,keys:["tuberculosis","tb","سل","توبرکلوز","مایکوباکتریوم"],tags:["Infectious diseases","Tuberculosis"]},
+ {sp:"Infectious Diseases | بیماری‌های عفونی",sub:23,keys:["antibiotic","antimicrobial","آنتی بیوتیک","آنتی‌بیوتیک","مقاومت آنتی بیوتیکی","مقاومت آنتی‌بیوتیکی"],tags:["Infectious diseases","Antimicrobial therapy"]}
 ];
 let currentSuggestion=null;
-function normalizeMedicalText(v){return " "+String(v||"").toLowerCase().replace(/[ًٌٍَُِّْـ]/g,"").replace(/[ي]/g,"ی").replace(/[ك]/g,"ک").replace(/[^a-z0-9\u0600-\u06ff]+/g," ")+" "}
+function normalizeMedicalText(v){
+ return " "+String(v||"").toLowerCase()
+ .replace(/[ًٌٍَُِّْـٰ]/g,"")
+ .replace(/[يى]/g,"ی").replace(/[ك]/g,"ک")
+ .replace(/[ۀة]/g,"ه")
+ .replace(/[\u200c\u200d]/g," ")
+ .replace(/[^a-z0-9\u0600-\u06ff]+/g," ")
+ .replace(/\s+/g," ").trim()+" ";
+}
 function analyzeMedicalNote(){
  const raw=[$("title").value,$("content").value].join(" "),txt=normalizeMedicalText(raw);
  if(txt.trim().length<8){$("smartStatus").textContent="برای تحلیل، عنوان یا متن بیشتری وارد کن.";return}
- const scored=medicalRules.map(r=>({rule:r,score:r.keys.reduce((n,k)=>n+(txt.includes(normalizeMedicalText(k).trim())?1:0),0)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score);
- if(!scored.length){currentSuggestion=null;$("smartResult").hidden=true;$("smartActions").hidden=true;$("smartStatus").textContent="الگوی مطمئنی پیدا نشد. تخصص و زیرشاخه را دستی انتخاب کن؛ می‌توانی از تگ‌های پیشنهادی صرف‌نظر کنی.";return}
- const best=scored[0],sp=best.rule.sp,sub=taxonomy[sp]?.[best.rule.sub],related=scored.filter(x=>x.rule.sp===sp),tags=[...new Set(related.flatMap(x=>x.rule.tags))].slice(0,8);
+ const scored=medicalRules.map(r=>{
+  const matches=r.keys.filter(k=>txt.includes(" "+normalizeMedicalText(k).trim()+" "));
+  return {rule:r,score:matches.reduce((n,k)=>n+(k.length<4?0.65:1),0),matches};
+ }).filter(x=>x.score>0).sort((a,b)=>b.score-a.score);
+ if(!scored.length){currentSuggestion=null;$("smartResult").hidden=true;$("smartActions").hidden=true;$("smartStatus").textContent="الگوی مطمئنی پیدا نشد. تخصص و زیرشاخه را دستی انتخاب کن.";return}
+ const best=scored[0],sp=best.rule.sp,sub=taxonomy[sp]?.[best.rule.sub];
+ const same= scored.filter(x=>x.rule.sp===sp);
+ const tags=[...new Set(same.flatMap(x=>x.rule.tags))].slice(0,8);
+ const confidence=best.score>=2?"قوی":best.score>=1?"متوسط":"محدود";
  currentSuggestion={sp,sub,tags,score:best.score};
- $("smartResult").innerHTML="<strong>تخصص پیشنهادی:</strong> "+esc(sp.split("|")[1]?.trim()||sp)+"<br><strong>زیرشاخه:</strong> "+esc(sub||"—")+"<br><strong>تگ‌ها:</strong> "+tags.map(esc).join("، ")+"<br><span class='hint'>این پیشنهاد بر اساس "+best.score+" تطبیق کلیدواژه ساخته شده و تشخیص پزشکی یا تأیید علمی نیست.</span>";
+ $("smartResult").innerHTML="<strong>تخصص پیشنهادی:</strong> "+esc(sp.split("|")[1]?.trim()||sp)+"<br><strong>زیرشاخه:</strong> "+esc(sub||"—")+"<br><strong>تگ‌ها:</strong> "+tags.map(esc).join("، ")+"<br><strong>قدرت تطبیق:</strong> "+confidence+"<br><span class='hint'>کلیدواژه‌های شناسایی‌شده: "+best.matches.map(esc).join("، ")+"<br>این ابزار فقط پیشنهاددهنده است و تشخیص پزشکی یا تأیید علمی انجام نمی‌دهد.</span>";
  $("smartResult").hidden=false;$("smartActions").hidden=false;$("smartStatus").textContent="پیشنهاد آماده است؛ قبل از ذخیره آن را بررسی کن.";
 }
 $("analyzeNote").onclick=analyzeMedicalNote;
